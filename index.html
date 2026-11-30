@@ -640,7 +640,7 @@ const RESOURCE = {
  commonsenseHumans:"https://www.commonsense.org/education/digital-literacy/designed-to-feel-human",
  googleDocCreate:"https://docs.google.com/document/create"
 };
-const pages=[["home","⌂","Home"],["path","✦","Current Module"],["badges","🏅","14 Topic Badges"],["calendar","📅","Q2 Deadlines · Jan 22"],["progress","📄","Progress Report"],["study","▤","My Study Kit"],["practice","✧","Practice"],["words","◇","Vocabulary"],["safety","🛡️","AI Safety Rules"],["resources","▣","Resources"],["teacher","ⓘ","Badge Steps"],["recovery","💾","Save & Restore"]];
+const pages=[["home","⌂","Home"],["path","✦","Current Module"],["badges","🏅","14 Topic Badges"],["calendar","📅","Q2 Learning Pathway"],["progress","📄","Progress Report"],["study","▤","My Study Kit"],["practice","✧","Practice"],["words","◇","Vocabulary"],["safety","🛡️","AI Safety Rules"],["resources","▣","Resources"],["teacher","ⓘ","Badge Steps"],["recovery","💾","Save & Restore"]];
 const lexicon=[
  ["AI","Computer technology that can recognize patterns, respond to information, or create outputs.","Know AI","A chatbot answering a question"],
  ["Chatbot","An application that responds in a conversation using text or voice.","Know AI","A student asks a question in a chat window"],
@@ -712,8 +712,8 @@ const btn=(txt,act,kind="primary")=>`<button class="btn ${kind}" onclick="${act}
 const link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${esc(label)} ↗</a>`;
 function bar(count,total){return `<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${count}"><b style="width:${100*count/total}%"></b></div>`}
 function section(title,sub=""){return `<div class="sectionTitle"><div><h2>${title}</h2>${sub?`<div class="small muted">${sub}</div>`:""}</div></div>`}
-function draw(){nav.innerHTML=pages.map(([p,ic,n])=>`<button class="nav ${p===state.page?"active":""} ${p==="calendar"?"is-q2-deadline":""}" onclick="setPage('${p}')"><span style="font-size:20px">${ic}</span><span>${n}</span></button>`).join("");
- const views={path:guidedPathView,module:modulePreviewView,badges:badgeGalleryView,calendar:()=>window.Q2Calendar?window.Q2Calendar.render():"<div class=\"card\"><h2>Q2 calendar loading…</h2></div>",progress:progressView,home:homeView,learn:()=>`<div class="card"><h2>AI lessons are in your Passport modules</h2><p>Use Module 1 for your assigned Khan Academy work. No second introductory video is required here.</p><button class="btn primary" type="button" onclick="pathVisit(0)">Open Module 1 →</button></div>`,practice:practiceView,study:studyView,words:wordsView,safety:safetyView,resources:resourcesView,teacher:teacherView,recovery:()=>`<div id="recovery-slot"></div>`};
+function draw(){nav.innerHTML=pages.map(([p,ic,n])=>`<button class="nav ${p===state.page?"active":""} " onclick="setPage('${p}')"><span style="font-size:20px">${ic}</span><span>${n}</span></button>`).join("");
+ const views={path:guidedPathView,module:modulePreviewView,badges:badgeGalleryView,calendar:()=>window.Q2Calendar?window.Q2Calendar.render():"<div class=\"card\"><h2>Q2 learning pathway loading…</h2></div>",progress:progressView,home:homeView,learn:()=>`<div class="card"><h2>AI lessons are in your Passport modules</h2><p>Use Module 1 for your assigned Khan Academy work. No second introductory video is required here.</p><button class="btn primary" type="button" onclick="pathVisit(0)">Open Module 1 →</button></div>`,practice:practiceView,study:studyView,words:wordsView,safety:safetyView,resources:resourcesView,teacher:teacherView,recovery:()=>`<div id="recovery-slot"></div>`};
  content.innerHTML=views[state.page]();
 }
 
@@ -940,7 +940,7 @@ function moduleResources(i,p){
  ${khanSections.map(section=>`<div style="margin:13px 0"><h4 style="margin:0 0 6px">${esc(section.name)}</h4><ol start="${section.start+1}" style="padding-left:25px;margin:0;display:grid;gap:5px">${khanAssignments.slice(section.start,section.end).map(item=>`<li><strong>${esc(item[0])}</strong> <span class="small muted">· ${item[1]==='Article'?'📄 Article':item[1]==='Video'?'▶ Video':'Activity'}</span></li>`).join("")}</ol></div>`).join("")}
  <p class="small muted">Scroll farther down Khan Academy for any other teacher-assigned activities; the screenshot does not show the entire queue.</p>
  </details>
- <p class="small muted" style="margin:12px 0 0">📅 Screenshot deadline: <strong>December 18, 2026 · 11:59 PM</strong>. Khan Academy is the source for any updated due date. Khan tracks Khan completion; Passport does not sync those results automatically.</p>
+ <p class="small muted" style="margin:12px 0 0">Complete the teacher-assigned Khan Academy work and save your progress evidence. Khan tracks Khan completion; Passport does not sync those results automatically.</p>
  </section>`;
  }
  if(i===1)return `<div class="sourceSectionTitle">Activity 1 · Your assigned Code.org Writing Process lesson</div>${resourceCard(1,'Generative AI for Humanities · Writing Process','Open your assigned Code.org unit and start with Crafting Prompts (Level 1). Complete that short activity, then return to Passport. Evaluating Responses (Levels 2–3) is an optional extension unless your teacher directs otherwise.',[['Open Code.org Writing Process',p.url]])}<div class="sourceSectionTitle">Step 2 · Your assigned Edpuzzle</div>${videoStage(1)}${classroomNotice("Chatbots & LLMs Edpuzzle","Open your assigned Edpuzzle through Google Classroom. Complete it there, then return to the Passport for your written prompt.","MODULE 2 · EDPUZZLE")}<p class="pathNote">Finish the Chatbots & LLMs Edpuzzle in Google Classroom. Then write your improved prompt here.</p>`;
